@@ -1,0 +1,151 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Certified Upper Bound 3807236/1000000 on the Bounded Prime-Gap Exponent C_88b"
+  description: >-
+    Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization certifying all
+    exact rational parameter hypotheses of the Baker-Irving, Polymath8a, and
+    Stadlmann Harman-sieve prime-minorant construction at
+    omega = 632911/50000000, theta = 13132911/25000000, together with closed-form
+    4-dimensional Lebesgue measure bounds (via unimodular simplex permutation
+    decomposition and piecewise polynomial Fubini integration) proving that the
+    resulting sieve loss c_1 satisfies 2 / (theta * (1 - c_1)) < 3807236/1000000
+    < 38075/10000 (constant 88b in teorth/optimizationproblems).
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11N05"
+    - "11N36"
+
+sources:
+  - title: "Closed-Form Polytope Measure Certificate for the C_88b Prime-Gap Constant"
+    authors:
+      - "G. Du"
+    type: "original-proof"
+    location: "Challenge.lean: solution"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Formal proof of all exact rational parameter inequalities and closed-form
+      4D Lebesgue integral bounds yielding 2 / (theta * (1 - c_1)) < 3.807236.
+  - title: "On primes in arithmetic progressions and bounded gaps between many primes"
+    authors:
+      - "Julia Stadlmann"
+    id: "doi:10.1016/j.aim.2025.110190"
+    type: "paper"
+    location: "Advances in Mathematics, Vol. 468 (2025), 110190"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Harman-sieve prime minorant framework (Proposition 1, Lemmas 7, 10, 11, 13)."
+  - title: "Bounded intervals containing many primes"
+    authors:
+      - "Roger C. Baker"
+      - "A. J. Irving"
+    id: "doi:10.1007/s00209-016-1786-7"
+    type: "paper"
+    location: "Mathematische Zeitschrift, Vol. 286 (2017), pp. 821-841"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Type I equidistribution estimate (Lemma 5) and prime-gap sieve reduction (Lemma 1)."
+  - title: "New equidistribution estimates of Zhang type"
+    authors:
+      - "D. H. J. Polymath"
+    id: "doi:10.2140/ant.2014.8.2067"
+    type: "paper"
+    location: "Algebra & Number Theory, Vol. 8, No. 9 (2014), pp. 2067-2199"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Type III equidistribution estimate (Theorem 2.8(v))."
+  - title: "Optimization Problems: Constant 88b (Exponent for bounded gaps between many primes)"
+    contributors:
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/88b.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/88b.md"
+    relationship: "background"
+    note: "Problem definition and historical upper-bound table (prior best 3.8075)."
+
+status:
+  scope: >-
+    Complete end-to-end formalization of PrimeGapsC88b.TargetStatement over
+    Mathlib R and MeasureTheory.volume: all rational parameter inequalities of
+    [BI17], [Pol14a], and [Sta25] plus closed-form 4D Lebesgue measure bounds on
+    Region11 and Region13Exact certifying 2 / (theta * (1 - c_1)) < 3807236/1000000
+    < 38075/10000 in 5 Lean 4.36.0 `module` files where Solution does not import
+    Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "solution"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - "doi:10.1016/j.aim.2025.110190"
+        - "doi:10.1007/s00209-016-1786-7"
+        - "doi:10.2140/ant.2014.8.2067"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        AI assistants developed and revised the formal statements and proofs under the author's direction and used compiler diagnostics to repair mismatches.
+
+related_formalizations: []
+
+fidelity:
+  divergences: >-
+    Formalizes directly over Mathlib R and MeasureTheory.volume on Fin 4 -> R
+    all rational parameter hypotheses of the Baker-Irving, Polymath8a, and
+    Stadlmann minorant construction and exact upper bounds on the 4-dimensional
+    Lebesgue integrals over the Buchstab remainder regions of Lemmas 11 and 13,
+    yielding 2 / (theta * (1 - c_1)) < 3807236/1000000 < 38075/10000. The
+    analytic number theory equidistribution estimates (Type I, II, III) and
+    Maynard-Tao sieve reduction to bounded gaps between m primes are cited
+    peer-reviewed literature context and are not re-proved inside Lean.
+    Limitation: the proved upper bound C_88b < 3.807236 does not determine the
+    exact infimum exponent.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Machine-checked by Lean 4.36.0 and independent kernels as part of producing the work. No independent human or third-party referee report accompanies this formalization.
+
+alignment:
+  namespace: "PrimeGapsC88b"
+  statements:
+    - source: "teorth/optimizationproblems constant 88b upper bound"
+      lean: "solution"
+      module: "Solution"
+      status: "proved"
+      note: "Combines hypotheses_hold and c88b_lebesgue_bound."
+    - source: "Exact rational parameter hypotheses ([BI17], [Pol14a], [Sta25])"
+      lean: "PrimeGapsC88b.hypotheses_hold"
+      module: "C88b.Hypotheses"
+      status: "proved"
+      note: "Certifies all Type I/II/III and Buchstab decomposition inequalities over R."
+    - source: "Closed-form 4D Lebesgue integral bounds on Region11 and Region13Exact"
+      lean: "PrimeGapsC88b.c88b_lebesgue_bound"
+      module: "C88b.PolytopeVolume"
+      status: "proved"
+      note: "Proves Vol(Cell0) <= 1/276480 and 2 / (theta * (1 - c_1)) < 3807236/1000000."
+
+acknowledgements: >-
+  Built on Lean 4.36.0 and Mathlib v4.36.0.
